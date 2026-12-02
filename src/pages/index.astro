@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import FeaturedCases from '../components/FeaturedCases.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { BRANDS, SITE } from '../config';
+import { VIDEOS } from '../data/videos';
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="stack" style="gap:26px">
+        <a class="rank" href={SITE.starters} target="_blank" rel="noopener"><b>#3</b> Creative lead on TheStarters</a>
+        <h1>I build ad creative that <em>cuts acquisition costs</em> and raises lifetime value.</h1>
+        <p class="lede">I'm Mark Dito. For 6+ years I've built the ads behind ecommerce growth, from the first research doc to the final cut. Brands work with me directly. No account managers, no hand-offs, no junior team learning on your budget.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/book">Book a free 15-minute call <span class="arrow">→</span></a>
+          <a class="btn" href="#work">See the work</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <div class="frame"><img src="/images/hero_duo.jpg" alt="Mark Dito with his wife and creative partner, Janeece Lambert" width="880" height="851" fetchpriority="high" /></div>
+        <div class="chip c1"><strong class="tnum">6+ years</strong><span>building ecommerce ads</span></div>
+        <div class="chip c2"><strong class="tnum">$1.5M+/mo</strong><span>peak ad spend managed</span></div>
+        <div class="chip c3"><strong class="tnum">13+ brands</strong><span>Vessi, Atlas, MyDermaDream</span></div>
+        <figcaption>With Janeece, my wife and creative partner</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="proof">
+    <div class="wrap proof-grid">
+      <div class="stat"><div class="num"><span data-count="1.5" data-pre="$" data-dec="1">$1.5</span>M+<small>/mo</small></div><p>Ad spend scaled in-house at MyDermaDream, from $0</p></div>
+      <div class="stat"><div class="num">$1M→$<span data-count="12">12</span>M</div><p>Sales in 9 months, on one SKU</p></div>
+      <div class="stat"><div class="num">−<span data-count="15">15</span>%</div><p>CPA vs. the evergreen control at Atlas Coffee Club, in 5 days</p></div>
+      <div class="stat"><div class="num">#<span data-count="3">3</span></div><p>Ranked creative lead on TheStarters</p></div>
+    </div>
+  </div>
+
+  <div class="brands">
+    <div class="wrap"><p class="eyebrow">Brands I've worked with</p></div>
+    <div class="marquee-mask" role="img" aria-label={BRANDS.join(', ')}>
+      <div class="marquee" aria-hidden="true">{BRANDS.map((b) => <span>{b}</span>)}</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="stack" style="max-width:760px">
+        <p class="eyebrow">Why work with a person</p>
+        <h2>You meet the senior people in the pitch. And the juniors in the work.</h2>
+        <p class="lede">Agencies sell you a team. Your brief gets passed from strategist to writer to editor, and the insight thins out at every step. I do it the other way.</p>
+      </div>
+      <div class="compare">
+        <div class="panel">
+          <p class="eyebrow">The agency relay</p>
+          <div class="relay"><span class="node">Account mgr</span><span class="sep">→</span><span class="node">Strategist</span><span class="sep">→</span><span class="node">Copywriter</span><span class="sep">→</span><span class="node">Editor</span><span class="sep">→</span><span class="node">Media buyer</span></div>
+          <div class="signal" aria-hidden="true"></div>
+          <small>Your customer insight, after five hand-offs.</small>
+        </div>
+        <div class="panel me">
+          <p class="eyebrow">Working with Mark</p>
+          <div class="relay"><span class="node">Research</span><span class="sep">+</span><span class="node">Angle</span><span class="sep">+</span><span class="node">Brief</span><span class="sep">+</span><span class="node">Creative</span><span class="sep">=</span><span class="node">One mind</span></div>
+          <div class="signal full" aria-hidden="true"></div>
+          <small>When an ad wins, I know why. When it loses, I know what to change next. When the job is bigger than one person, I build the team around it and you keep one point of accountability.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="background:color-mix(in srgb,var(--sky) 10%,var(--bg))">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="stack" style="gap:12px"><p class="eyebrow">Selected work</p><h2>Results first.</h2></div>
+        <p class="lede" style="max-width:40ch">Three engagements, three different jobs: one ad, one creative engine, one department built from zero.</p>
+      </div>
+      <FeaturedCases />
+      <p style="margin-top:28px"><a href="/work" style="font-weight:600">All work, including Vessi, RAD Soap and Woolx <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0">
+        <div class="stack" style="gap:12px;max-width:720px"><p class="eyebrow">The ads</p><h2>Watch a few.</h2></div>
+        <p class="lede" style="max-width:42ch">UGC, founder-led and creator ads across coffee, protein, golf and footwear. Tap any one to play it with sound.</p>
+      </div>
+      <div class="reel" role="list">
+        {VIDEOS.map((v) => <div role="listitem"><VideoCard slug={v.slug} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="stack" style="max-width:720px"><p class="eyebrow">How I work</p><h2>Research first. Then build to test.</h2></div>
+      <div class="steps">
+        <div class="step"><span class="n">01 / Research</span><h3>80% before I write a word</h3><p>Reviews, comments, competitors, forums and your own customer data.</p></div>
+        <div class="step"><span class="n">02 / Role</span><h3>Find the role</h3><p>Who does your customer want to become, and how does your product get them there?</p></div>
+        <div class="step"><span class="n">03 / Test</span><h3>Build to test</h3><p>Briefs, scripts and finished videos for every awareness stage, each testing one variable.</p></div>
+        <div class="step"><span class="n">04 / Scale</span><h3>Scale the winners</h3><p>Winning angles become controls. Then I go looking for the next one to beat them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="duo">
+        <div class="jan"><img src="/images/jan.jpg" alt="Janeece Lambert" width="520" height="497" loading="lazy" /></div>
+        <div class="stack" style="gap:14px">
+          <p class="eyebrow">Built with Janeece</p>
+          <h3>I don't do this alone.</h3>
+          <p style="color:var(--muted);max-width:65ch">My wife and creative partner, <a href={SITE.janeeceUrl} target="_blank" rel="noopener">Janeece Lambert</a>, is a San Diego creative who strategizes and makes videos and graphics for Meta, TikTok and YouTube ads. She shoots, edits, designs and creates UGC, and we've collaborated on nearly every client relationship. When you hire me, you get her eye on the creative too, plus my 2 full-time video editors.</p>
+          <a href={SITE.janeeceUrl} target="_blank" rel="noopener" style="font-weight:600">See her work at creativesbyjaneece.com ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="stack" style="max-width:720px"><p class="eyebrow">What I do</p><h2>End to end, or the piece you're missing.</h2></div>
+      <div class="services">
+        <div class="svc"><h3>Creative strategy</h3><p>Angles, hooks and a testing plan built from real customer research, not guesses.</p></div>
+        <div class="svc"><h3>UGC and mini VSLs</h3><p>Concept, script, shoot and edit, start to finish.</p></div>
+        <div class="svc"><h3>Ad briefs and scripts</h3><p>Briefs your editors and creators can run with, in your customer's own words.</p></div>
+        <div class="svc"><h3>Creator sourcing</h3><p>Finding, vetting and managing UGC creators who look and sound like your customer.</p></div>
+        <div class="svc"><h3>Creative departments</h3><p>Hiring, SOPs and systems so your in-house team keeps winning after I step back.</p></div>
+        <div class="svc"><h3>Video editing</h3><p>Two full-time editors on my team, plus Janeece on shoots, edits and design.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-grid">
+      <figure class="flowers"><img src="/images/flowers.jpg" alt="Mark seen from behind, facing a room of projected flowers" width="760" height="949" loading="lazy" /></figure>
+      <div class="stack" style="gap:22px;align-self:center">
+        <p class="eyebrow">The method</p>
+        <h2>My method has a name: Infinite Angles.</h2>
+        <p>It's the system I built for turning customer research into angle after angle, so a brand never runs out of ads worth testing.</p>
+        <div class="formula">8 Life Forces <b>×</b> 9 Secondary Wants <b>×</b> 25 biases <b>=</b> endless angles</div>
+        <p>I also wrote <i>Legacy Ads</i>, a free copywriting course I shared with my Twitter following and the Wiz of Ecom community. It helped thousands of beginners land their first ecommerce work. Teaching it forced me to turn instinct into a system. That system is what you hire.</p>
+      </div>
+      <div class="guide guide-wide">
+        <p class="eyebrow">Free playbook</p>
+        <h3>The Creative Flywheel</h3>
+        <p>The loop I run for every brand, from customer research to a feed full of ads that work together. Ten pages, with the brief template I hand my editors.</p>
+        <ul><li>Research and the 5 stages of awareness</li><li>The 8 Life Forces and the angle matrix</li><li>Building a feed set, one angle across every stage</li><li>A video ad brief template and how to read the metrics</li></ul>
+        <div class="btn-row"><a class="btn btn-primary" href="/flywheel">Get the free playbook <span class="arrow">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap stack" style="gap:26px">
+      <h2>Bring me your hardest product to sell.</h2>
+      <p class="lede">I take on a small number of brands at a time so each one gets my full attention. Book a free 15-minute strategy call and I'll tell you where I'd start.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/book">Book a free 15-minute call <span class="arrow">→</span></a></div>
+    </div>
+  </section>
+</Base>

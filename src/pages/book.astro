@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const hasBooking = Boolean(SITE.bookingFreeUrl);
+---
+<Base title="Book a call" description="Book a free 15-minute strategy call with Mark Dito. Bring your current ads and leave with the first angle he'd test.">
+  <div class="wrap page-hero">
+    <p class="eyebrow">Book a call</p>
+    <h1 style="margin-top:14px;max-width:18ch">Tell me what you're selling. I'll tell you where I'd start.</h1>
+  </div>
+  <div class="wrap two-col">
+    <div class="offer">
+      <div class="offer-card on">
+        <p class="eyebrow">Free · 15 minutes</p>
+        <h3>Strategy call</h3>
+        <p>We look at your current ads and your biggest bottleneck. You leave with the first angle I'd test.</p>
+        {hasBooking && <div class="btn-row"><a class="btn btn-primary" href={SITE.bookingFreeUrl} target="_blank" rel="noopener">Pick a time <span class="arrow">→</span></a></div>}
+      </div>
+      <div class="offer-card">
+        <p class="eyebrow">Paid · 1 hour</p>
+        <h3>Deep-dive session</h3>
+        <p>A full teardown of your account, angles and creative pipeline. Ask about it on the free call.</p>
+        {SITE.bookingPaidUrl && <div class="btn-row"><a class="btn" href={SITE.bookingPaidUrl} target="_blank" rel="noopener">Book the deep dive <span class="arrow">→</span></a></div>}
+      </div>
+      <p class="small">I take on a small number of brands at a time. Rates are covered on the call.</p>
+    </div>
+    <div class="side" style="position:static">
+      <form class="form" id="bookForm">
+        <h3>{hasBooking ? 'Or send me a note first' : 'Request a free call'}</h3>
+        <div class="field"><label for="b-name">Name</label><input id="b-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="b-site">Brand website</label><input id="b-site" name="site" placeholder="brand.com" /></div>
+        <div class="field"><label for="b-spend">Monthly ad spend</label><select id="b-spend" name="spend"><option>Under $50K</option><option>$50K-$250K</option><option>$250K-$1M</option><option>$1M+</option></select></div>
+        <div class="field"><label for="b-note">What's the bottleneck right now?</label><textarea id="b-note" name="note" placeholder="Creative fatigue, rising CPA, no in-house team..."></textarea></div>
+        <button class="btn btn-primary" type="submit" style="justify-content:center">Send request</button>
+        <p class="small">This opens an email to me with your details filled in. I reply with times that work (Pacific).</p>
+      </form>
+    </div>
+  </div>
+  <script define:vars={{ to: SITE.contactEmail }}>
+    const f = document.getElementById('bookForm');
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nBrand: ${d.get('site')}\nMonthly ad spend: ${d.get('spend')}\n\n${d.get('note')}`;
+      location.href = `mailto:${to}?subject=${encodeURIComponent('Free strategy call: ' + (d.get('site') || d.get('name')))}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</Base>

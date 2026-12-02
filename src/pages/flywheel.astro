@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const live = Boolean(SITE.playbookFormAction);
+---
+<Base title="The Creative Flywheel: free playbook" description="The Creative Flywheel: Mark Dito's free 10-page playbook for turning customer research into a feed full of ads that work together, with his video ad brief template.">
+  <div class="wrap page-hero">
+    <p class="eyebrow">Free playbook</p>
+    <h1 style="margin-top:14px;max-width:16ch">The Creative Flywheel.</h1>
+    <p class="lede" style="margin-top:22px">The loop I run for every brand: research, awareness, angles, briefs, production, then reading the results and feeding them back in. Ten pages, written for founders and brand marketers, with the brief template I hand my own editors.</p>
+  </div>
+  <div class="wrap two-col">
+    <div class="services" style="margin-top:0;grid-template-columns:1fr">
+      <div class="svc"><span class="eyebrow">01 · Research</span><h3>Research the problem</h3><p>Where your customers already told you what to say, and how to collect it.</p></div>
+      <div class="svc"><span class="eyebrow">02 · Awareness</span><h3>Map the 5 stages</h3><p>What to say to someone who doesn't know they have the problem, and to someone ready to buy.</p></div>
+      <div class="svc"><span class="eyebrow">03 · Angles</span><h3>8 Life Forces and the angle matrix</h3><p>Turn one product into dozens of angles worth testing.</p></div>
+      <div class="svc"><span class="eyebrow">04 · Feed set</span><h3>Ads that work together</h3><p>One angle across every awareness stage, so your ads build on each other in the feed.</p></div>
+      <div class="svc"><span class="eyebrow">05 · Brief + read</span><h3>Brief every ad, read every result</h3><p>A video ad brief template, and the metrics that tell you what to change next.</p></div>
+    </div>
+    <div class="side" style="position:static">
+      <form class="form" id="guideForm" method="post" action={live ? SITE.playbookFormAction : undefined} data-live={live ? '1' : undefined}>
+        <h3>Send me the playbook</h3>
+        <div class="field"><label for="g-name">First name</label><input id="g-name" name="first_name" autocomplete="given-name" placeholder="Jordan" /></div>
+        <div class="field"><label for="g-email">Work email</label><input id="g-email" name="email" type="email" autocomplete="email" placeholder="jordan@brand.com" required /></div>
+        <div class="field"><label for="g-brand">Brand</label><input id="g-brand" name="brand" placeholder="Your brand" /></div>
+        <button class="btn btn-primary" type="submit" style="justify-content:center">Get the free playbook</button>
+        <p class="small">No spam. One playbook, then the occasional ad teardown.</p>
+      </form>
+      <div class="success" id="guideOk" hidden>
+        <h3>It's yours.</h3>
+        <p>Download The Creative Flywheel below. If you want me to run it on your brand, the free call is the place to start.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={SITE.playbookPdf} download>Download the PDF ↓</a>
+          <a class="btn" href="/book">Book a free call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const f = document.getElementById('guideForm') as HTMLFormElement;
+    f.addEventListener('submit', (e) => {
+      const em = document.getElementById('g-email') as HTMLInputElement;
+      if (!em.checkValidity()) return;
+      if (f.dataset.live) return; // real email tool handles it
+      e.preventDefault();
+      f.hidden = true;
+      document.getElementById('guideOk')!.hidden = false;
+    });
+  </script>
+</Base>

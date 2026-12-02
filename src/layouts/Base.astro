@@ -1,0 +1,142 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config';
+
+interface Props { title?: string; description?: string; image?: string; }
+const { title, description = SITE.description, image = '/og.jpg' } = Astro.props;
+const fullTitle = title ? `${title} | Mark Dito` : SITE.title;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(Astro.url.pathname, SITE.domain).href;
+const ogImage = new URL(image, SITE.domain).href;
+const nav = [
+  { href: '/work', label: 'Work' },
+  { href: '/philosophy', label: 'Philosophy' },
+  { href: '/flywheel', label: 'Free playbook' },
+];
+const current = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Mark Dito', url: SITE.domain,
+  jobTitle: 'Ecommerce ad creative strategist', address: { '@type': 'PostalAddress', addressLocality: 'San Diego', addressRegion: 'CA' },
+  sameAs: [SITE.starters],
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#1E150E" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="logo" href="/">Mark Dito<span>.</span></a>
+      <nav class="nav-links" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+        <a class="btn btn-primary" href="/book">Book a free call</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+    </div>
+    <div class="wrap mobile-menu" id="mobileMenu" hidden>
+      <a href="/work">Work</a>
+      <a href="/philosophy">Philosophy</a>
+      <a href="/flywheel">Free playbook: The Creative Flywheel</a>
+      <a href="/book" style="color:var(--accent)">Book a free 15-minute call</a>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <span>© {new Date().getFullYear()} Mark Dito · San Diego · Infinite Angles</span>
+      <span>Creative partner: <a href={SITE.janeeceUrl} target="_blank" rel="noopener">Creatives by Janeece</a></span>
+      <span><a href="/book">Book a free 15-minute call</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // mobile menu
+    const mb = document.getElementById('menuBtn')!, mm = document.getElementById('mobileMenu')!;
+    mb.addEventListener('click', () => {
+      mm.hidden = !mm.hidden;
+      mb.setAttribute('aria-expanded', String(!mm.hidden));
+      mb.textContent = mm.hidden ? 'Menu' : 'Close';
+    });
+
+    // brand marquee: duplicate once so the loop is seamless
+    document.querySelectorAll<HTMLElement>('.marquee').forEach((m) => { m.innerHTML += m.innerHTML; });
+
+    // video players: poster until clicked, then load the file (or the hosted embed)
+    document.querySelectorAll<HTMLElement>('[data-video]').forEach((box) => {
+      const btn = box.querySelector('button');
+      btn?.addEventListener('click', () => {
+        document.querySelectorAll<HTMLVideoElement>('.vplayer video').forEach((v) => v.pause());
+        const embed = box.dataset.embed;
+        if (embed) {
+          const f = document.createElement('iframe');
+          f.src = embed + (embed.includes('?') ? '&' : '?') + 'autoplay=1';
+          f.allow = 'autoplay; fullscreen; picture-in-picture';
+          f.allowFullscreen = true;
+          f.title = box.dataset.title || 'Ad video';
+          box.replaceChildren(f);
+        } else {
+          const v = document.createElement('video');
+          v.src = box.dataset.src!;
+          v.poster = box.dataset.poster || '';
+          v.controls = true; v.playsInline = true; v.autoplay = true;
+          v.setAttribute('aria-label', box.dataset.title || 'Ad video');
+          box.replaceChildren(v);
+          v.play().catch(() => {});
+        }
+      });
+    });
+
+    // motion: count-ups, bar fills, card lifts
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bars = document.querySelectorAll<HTMLElement>('[data-bars]');
+    if (reduce || !('IntersectionObserver' in window)) {
+      bars.forEach((b) => b.classList.remove('pending'));
+    } else {
+      const count = (el: HTMLElement) => {
+        const to = parseFloat(el.dataset.count!), dec = +(el.dataset.dec || 0), pre = el.dataset.pre || '';
+        let t0: number | null = null;
+        const step = (t: number) => {
+          t0 ??= t;
+          const p = Math.min((t - t0) / 1200, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = pre + (to * e).toFixed(dec);
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      const io = new IntersectionObserver((es) => es.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target as HTMLElement; io.unobserve(el);
+        if (el.dataset.count) count(el);
+        else if (el.hasAttribute('data-bars')) el.classList.remove('pending');
+        else el.classList.add('go');
+      }), { threshold: .25 });
+      bars.forEach((b) => io.observe(b));
+      document.querySelectorAll<HTMLElement>('[data-count],.lift').forEach((el) => {
+        if (el.getBoundingClientRect().top < innerHeight) return;
+        io.observe(el);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import FeaturedCases from '../../components/FeaturedCases.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import { SITE } from '../../config';
+import { VIDEOS } from '../../data/videos';
+const jan = `with Janeece, my wife and creative partner (<a href="${SITE.janeeceUrl}" target="_blank" rel="noopener">Creatives by Janeece</a>).`;
+---
+<Base title="Work" description="Case studies and ads from Mark Dito: Atlas Coffee Club, MyDermaDream, The Vibit, Vessi, RAD Soap, Woolx, Prima, TRS Golf and Anothersole.">
+  <div class="wrap page-hero">
+    <p class="eyebrow">Work</p>
+    <h1 style="margin-top:14px;max-width:16ch">Results first. Then the thinking behind them.</h1>
+    <p class="lede" style="margin-top:22px">Three featured engagements with the numbers, a reel of ads, and earlier copy work that shows how I find an angle and write to it.</p>
+  </div>
+
+  <section style="padding-top:24px">
+    <div class="wrap"><FeaturedCases /></div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0">
+        <div class="stack" style="gap:12px"><p class="eyebrow">The ads</p><h2>Watch the work.</h2></div>
+        <p class="lede" style="max-width:42ch">UGC, founder-led and creator ads. Tap to play with sound.</p>
+      </div>
+      <div class="reel" role="list">
+        {VIDEOS.map((v) => <div role="listitem"><VideoCard slug={v.slug} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="stack" style="max-width:760px;margin-bottom:28px">
+        <p class="eyebrow">Earlier work</p>
+        <h2>How I find an angle and write to it.</h2>
+        <p class="lede">Each of these brands grew revenue profitably year over year while we worked together. The detailed stats are from years ago and no longer accessible, so here's the thinking instead.</p>
+      </div>
+      <div class="selected">
+        <article class="sel lift">
+          <div class="stack" style="gap:10px"><h3>Vessi</h3><span class="tag">Waterproof vegan sneakers · 2021</span></div>
+          <div class="txt">
+            <p><b>The angle.</b> Values first. Vessi as the small brand that makes a vow the big players haven't: no harm to animals, Earth first. Each ad's copy mirrors the exact claim on the creative, so the eye and the words land on the same idea at once.</p>
+            <blockquote>“To most people, these are just shoes. But big changes stem from simple vows... Vessi will never harm a living creature and our manufacturing process will put Mother Earth first.”</blockquote>
+            <p><b>The thinking.</b> We narrowed the audience, matched the copy to their awareness stage (product-aware, values-driven), and made the copy say what the image shows. Some text and an image don't make an ad.</p>
+            <p><b>Result.</b> This work helped Vessi grow revenue profitably year over year.</p>
+          </div>
+        </article>
+        <article class="sel lift">
+          <div class="stack" style="gap:10px"><h3>RAD Soap</h3><span class="tag">Natural soap and skincare</span></div>
+          <div class="txt">
+            <p><b>The angle.</b> Lead with the founder's WHY. Sue the Soap Queen made RAD Soap because her son had severe eczema and traditional treatments didn't work. Then de-position big-brand soap: RAD is never exposed to the harsh detergents in other soaps.</p>
+            <blockquote>“If your child was suffering from a skin condition affecting 35+ million Americans, you'd be adamant to find a solution, wouldn't you? That was Sue the Soap Queen's WHY for creating RAD Soap...”</blockquote>
+            <p><b>The thinking.</b> One product, three formats. The long-form story speaks to parents, who feel the problem most. A review ad lets a real customer echo the same eczema benefit. Short form serves people already warm to the brand.</p>
+            <p><b>Result.</b> This work helped RAD Soap grow revenue profitably year over year.</p>
+            <p class="small">Made <Fragment set:html={jan} /></p>
+          </div>
+        </article>
+        <article class="sel lift">
+          <div class="stack" style="gap:10px"><h3>Woolx</h3><span class="tag">Merino wool clothing</span></div>
+          <div class="txt">
+            <p><b>The angle.</b> Sustainability as identity. Buying Woolx makes you part of doing the right thing, so the product becomes how the buyer shows who they are.</p>
+            <blockquote>“That's why we built Woolx. Not Cottonx, or Linenx, or any other non-renewable ‘Materialx’... You're making a statement for the home we all share. Thank you for that.”</blockquote>
+            <p><b>The thinking.</b> Human tendencies plus environment equals role. The copy hands the buyer a role, someone who protects the planet, and the product is how they play it. The “Not Cottonx” line turns the brand name into the argument.</p>
+            <p><b>Result.</b> This work helped Woolx grow revenue profitably year over year.</p>
+            <p class="small">Made <Fragment set:html={jan} /></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" style="padding-top:0">
+    <div class="wrap stack" style="gap:26px">
+      <h2>Want this for your brand?</h2>
+      <p class="lede">Book a free 15-minute strategy call. Bring your current ads and I'll tell you the first angle I'd test.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/book">Book a free 15-minute call <span class="arrow">→</span></a></div>
+    </div>
+  </section>
+</Base>

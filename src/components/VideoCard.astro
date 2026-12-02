@@ -1,0 +1,22 @@
+---
+import { video } from '../data/videos';
+interface Props { slug: string; caption?: boolean; class?: string; }
+const { slug, caption = true, class: cls } = Astro.props;
+const v = video(slug);
+const [w, h] = v.aspect.split('/').map(Number);
+---
+<figure class:list={['vcard', cls]}>
+  <div class="vplayer" style={`aspect-ratio:${v.aspect}`} data-video data-src={`/videos/${v.slug}.mp4`} data-poster={`/posters/${v.slug}.jpg`} data-embed={v.embed} data-title={`${v.brand}: ${v.title}`}>
+    <button type="button" aria-label={`Play ${v.brand} ad: ${v.title}`}>
+      <img src={`/posters/${v.slug}.jpg`} alt="" width={w * 60} height={h * 60} loading="lazy" decoding="async" />
+      <span class="pbtn" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M0 0l16 9-16 9z" fill="currentColor" /></svg></span>
+    </button>
+  </div>
+  {caption && (
+    <figcaption>
+      <span class="vb">{v.brand}</span>
+      <span class="vt">{v.title}</span>
+      <span class="vf">{v.format}</span>
+    </figcaption>
+  )}
+</figure>
