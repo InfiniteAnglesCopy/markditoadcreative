@@ -21,7 +21,6 @@ Import this repo at vercel.com/new. Vercel detects Astro; no settings needed. Th
 - `src/styles/global.css`: colors and type (Nanohana yellow #EDC95E, Sora sky #A7BFDD, espresso #1E150E).
 
 ## Still to fill in
-- Booking links (Cal.com or Calendly) in `src/config.ts`. Until then the Book page sends an email request.
-- Contact email (`hello@markditoadcreative.com` is a placeholder).
+- Paid 1-hour booking link (free call uses Calendly).
 - Email tool for the playbook form. Until then, submitting reveals the PDF download.
 - Testimonials (section not shown yet), The Vibit title and dates.

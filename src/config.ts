@@ -10,11 +10,11 @@ export const SITE = {
 
   // TODO(Mark): paste your Cal.com or Calendly links. While empty, the Book page
   // falls back to an email request using CONTACT_EMAIL.
-  bookingFreeUrl: '',
+  bookingFreeUrl: 'https://calendly.com/infiniteangles/consulting-chat',
   bookingPaidUrl: '',
 
-  // TODO(Mark): the inbox you want leads to reach (set it up with the new domain).
-  contactEmail: 'hello@markditoadcreative.com',
+  // Where booking requests from the form go.
+  contactEmail: 'infiniteanglescopy@gmail.com',
 
   // TODO(Mark): email tool for the free playbook (Kit/ConvertKit, Klaviyo, Beehiiv...).
   // Paste the form's POST URL. While empty, the form reveals the PDF directly.
