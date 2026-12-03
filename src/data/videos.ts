@@ -11,9 +11,9 @@ export type Video = {
 
 export const VIDEOS: Video[] = [
   { slug: 'atlas-big-coffee', brand: 'Atlas Coffee Club', title: 'The Big Coffee conspiracy', format: 'Written, shot and edited by me · $391K+ spent on this one ad', aspect: '4/5' },
-  { slug: 'atlas-roy', brand: 'Atlas Coffee Club', title: 'Big Coffee doesn\'t hand-pick beans', format: 'Actor-led UGC · $93K+ spent, 1,191 purchases', aspect: '9/16' },
-  { slug: 'atlas-sneaky-husband', brand: 'Atlas Coffee Club', title: 'The sneaky husband', format: 'Story-led UGC · 68.5% thumbstop, 57.9% hold', aspect: '9/16' },
-  { slug: 'atlas-how-i-make', brand: 'Atlas Coffee Club', title: 'I dropped $2,000 on a machine', format: 'Scripted UGC · $26K+ spent, 623 purchases', aspect: '9/16' },
+  { slug: 'atlas-roy', brand: 'Atlas Coffee Club', title: 'Big Coffee doesn\'t hand-pick beans', format: 'Written and briefed by me · $93K+ spent, 1,191 purchases', aspect: '9/16' },
+  { slug: 'atlas-sneaky-husband', brand: 'Atlas Coffee Club', title: 'The sneaky husband', format: 'Written and briefed by me · 68.5% thumbstop, 57.9% hold', aspect: '9/16' },
+  { slug: 'atlas-how-i-make', brand: 'Atlas Coffee Club', title: 'I dropped $2,000 on a machine', format: 'Written and briefed by me · $26K+ spent, 623 purchases', aspect: '9/16' },
   { slug: 'atlas-equator', brand: 'Atlas Coffee Club', title: 'The coffee line most people never hear about', format: 'UGC mini VSL · on camera, shot and edited by me', aspect: '9/16' },
   { slug: 'prima-isolates', brand: 'Prima Ancestral Protein', title: 'Isolates vs. concentrates', format: 'Education-led UGC', aspect: '9/16' },
   { slug: 'trs-slice', brand: 'TRS Golf', title: '“I was always slicing or pulling”', format: 'Problem/solution UGC', aspect: '9/16' },
