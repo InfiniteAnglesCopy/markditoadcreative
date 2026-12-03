@@ -149,8 +149,8 @@ header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--
 
 /* janeece */
 .duo{display:grid;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:clamp(24px,4vw,48px)}
-@media(min-width:860px){.duo{grid-template-columns:auto 1fr}}
-.jan{width:min(260px,100%);aspect-ratio:520/497;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+@media(min-width:860px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,4vw,56px)}}
+.jan{width:100%;max-width:560px;aspect-ratio:520/497;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
 .jan img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* services */
