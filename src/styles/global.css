@@ -258,3 +258,8 @@ footer a{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 [hidden]{display:none!important}
 .hero-grid>*,.band-grid>*,.cases>*{min-width:0}
+.atlas-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(min-width:700px){.atlas-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:960px){.atlas-grid{grid-template-columns:1fr 1fr}}
+.atlas-grid>*{min-width:0}
+.atlas-grid .rtable{font-size:.85rem}
