@@ -11,7 +11,7 @@ export type Video = {
 };
 
 export const VIDEOS: Video[] = [
-  { slug: 'atlas-big-coffee', brand: 'Atlas Coffee Club', title: 'The Big Coffee conspiracy', format: 'Written, shot and edited by me · $391K+ spent on this one ad', aspect: '4/5' },
+  { slug: 'atlas-big-coffee', brand: 'Atlas Coffee Club', title: 'The Big Coffee conspiracy', format: 'Written, shot and edited by me · $650K+ spent across its 3 versions', aspect: '4/5' },
   { slug: 'atlas-roy', brand: 'Atlas Coffee Club', title: 'Big Coffee doesn\'t hand-pick beans', format: 'Written and briefed by me, edited by Nathan · $93K+ spent, 1,191 purchases', aspect: '9/16' },
   { slug: 'atlas-sneaky-husband', brand: 'Atlas Coffee Club', title: 'The sneaky husband', format: 'Written and briefed by me, edited by Nathan · 68.5% thumbstop, 57.9% hold', aspect: '9/16' },
   { slug: 'atlas-how-i-make', brand: 'Atlas Coffee Club', title: 'I dropped $2,000 on a machine', format: 'Written and briefed by me, edited by Nathan · $54K+ spent, 1,229 purchases', aspect: '9/16' },
