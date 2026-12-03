@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import FeaturedCases from '../components/FeaturedCases.astro';
 import VideoCard from '../components/VideoCard.astro';
 import { BRANDS, SITE } from '../config';
-import { VIDEOS } from '../data/videos';
+import { REEL } from '../data/videos';
 ---
 <Base>
   <section class="hero">
@@ -85,7 +85,7 @@ import { VIDEOS } from '../data/videos';
         <p class="lede" style="max-width:42ch">UGC, founder-led and creator ads across coffee, protein, golf and footwear. Tap any one to play it with sound.</p>
       </div>
       <div class="reel" role="list">
-        {VIDEOS.map((v) => <div role="listitem"><VideoCard slug={v.slug} /></div>)}
+        {REEL.map((v) => <div role="listitem"><VideoCard slug={v.slug} /></div>)}
       </div>
     </div>
   </section>
@@ -126,6 +126,29 @@ import { VIDEOS } from '../data/videos';
         <div class="svc"><h3>Creator sourcing</h3><p>Finding, vetting and managing UGC creators who look and sound like your customer.</p></div>
         <div class="svc"><h3>Creative departments</h3><p>Hiring, SOPs and systems so your in-house team keeps winning after I step back.</p></div>
         <div class="svc"><h3>Video editing</h3><p>Two full-time editors on my team, plus Janeece on shoots, edits and design.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="stack" style="max-width:720px"><p class="eyebrow">What people say</p><h2>In their words.</h2></div>
+      <div class="quotes">
+        <VideoCard slug="testimonial-1" class="quote-video" />
+        <div class="quote-list">
+          <figure class="quote lift">
+            <blockquote>“Awkward when MTB has 3 creative strategists, many video editors and a creative ops guy, and we go on a creative sync to discuss the top ad and it's yours.”</blockquote>
+            <figcaption><b>Zach Duncan</b> · MTB Creative</figcaption>
+          </figure>
+          <figure class="quote lift">
+            <blockquote>“One of your ads is showing a ton of promise. We went over it on call today. Nothing for you to explain or worry about explaining from your end.”</blockquote>
+            <figcaption><b>Paul Leeds</b> · MyDermaDream</figcaption>
+          </figure>
+          <figure class="quote lift">
+            <blockquote>“Boom, you got an ad that's crushing.”</blockquote>
+            <figcaption><b>Dhiraj Borse</b> · Creative strategist</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>

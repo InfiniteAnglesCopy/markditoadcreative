@@ -7,6 +7,7 @@ export type Video = {
   format: string;
   aspect: '9/16' | '4/5' | '16/9';
   embed?: string;
+  inReel?: boolean; // false keeps it out of the ad reels
 };
 
 export const VIDEOS: Video[] = [
@@ -21,6 +22,9 @@ export const VIDEOS: Video[] = [
   { slug: 'prima-vaca-flip', brand: 'Prima Ancestral Protein', title: 'Whole food, flipped into a bar', format: 'UGC · offer close', aspect: '9/16' },
   { slug: 'anothersole-traveler', brand: 'Anothersole', title: 'One pair for three weeks away', format: 'Audience test: business traveler', aspect: '9/16' },
   { slug: 'anothersole-founder', brand: 'Anothersole', title: 'Women are faced with two bad choices', format: 'Founder-led ad', aspect: '4/5' },
+  { slug: 'testimonial-1', brand: 'Client testimonial', title: 'NAME · TITLE, COMPANY', format: 'Video testimonial', aspect: '9/16', inReel: false },
 ];
+
+export const REEL = VIDEOS.filter((v) => v.inReel !== false);
 
 export const video = (slug: string) => VIDEOS.find((v) => v.slug === slug)!;

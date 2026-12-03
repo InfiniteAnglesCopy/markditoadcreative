@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import FeaturedCases from '../../components/FeaturedCases.astro';
 import VideoCard from '../../components/VideoCard.astro';
 import { SITE } from '../../config';
-import { VIDEOS } from '../../data/videos';
+import { REEL } from '../../data/videos';
 const jan = `with Janeece, my wife and creative partner (<a href="${SITE.janeeceUrl}" target="_blank" rel="noopener">Creatives by Janeece</a>).`;
 ---
 <Base title="Work" description="Case studies and ads from Mark Dito: Atlas Coffee Club, MyDermaDream, The Vibit, Vessi, RAD Soap, Woolx, Prima, TRS Golf and Anothersole.">
@@ -24,7 +24,7 @@ const jan = `with Janeece, my wife and creative partner (<a href="${SITE.janeece
         <p class="lede" style="max-width:42ch">UGC, founder-led and creator ads. Tap to play with sound.</p>
       </div>
       <div class="reel" role="list">
-        {VIDEOS.map((v) => <div role="listitem"><VideoCard slug={v.slug} /></div>)}
+        {REEL.map((v) => <div role="listitem"><VideoCard slug={v.slug} /></div>)}
       </div>
     </div>
   </section>
