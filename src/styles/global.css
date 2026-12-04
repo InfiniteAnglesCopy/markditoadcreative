@@ -274,3 +274,12 @@ footer a{color:var(--ink)}
 .quote figcaption{font-size:.9rem;color:var(--muted)}
 .quote figcaption b{color:var(--ink)}
 .hero h1.h1-long{font-size:clamp(2rem,4.4vw,3.25rem)}
+.plans{display:grid;gap:20px}
+@media(min-width:860px){.plans{grid-template-columns:1fr 1fr}.plan-wide{grid-column:1/-1}}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.plan p{color:var(--muted);margin:0}
+.plan .price{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-stretch:72%;font-size:clamp(1.8rem,3.4vw,2.4rem);line-height:1.05;color:var(--accent)}
+.plan .price span{display:block;font-family:var(--f-body,inherit);font-size:.95rem;font-weight:500;text-transform:none;color:var(--muted);font-stretch:100%;margin-top:6px}
+.plan .fit{font-size:.92rem;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.price-table td:last-child{font-family:var(--f-display);font-weight:800;font-size:1.3rem;color:var(--accent);white-space:nowrap}
+.price-table small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
